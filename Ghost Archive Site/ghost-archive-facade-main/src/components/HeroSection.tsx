@@ -4,14 +4,21 @@ import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const scrolled = window.scrollY;
-      const element = document.getElementById("hero-bg");
-      if (element) {
-        element.style.transform = `translateY(${scrolled * 0.4}px)`;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+          const element = document.getElementById("hero-bg");
+          if (element) {
+            element.style.transform = `translate3d(0, ${scrolled * 0.4}px, 0)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -27,10 +34,10 @@ const HeroSection = () => {
 
       <div className="relative z-10 flex flex-col items-center gap-16 px-6 text-center">
         <div className="flex flex-col items-center animate-fade-in drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none [font-family:'Metal_Mania',cursive] hover:scale-105 transition-transform duration-1000">
+          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none font-metal hover:scale-105 transition-transform duration-1000">
             GHOST
           </h1>
-          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none [font-family:'Metal_Mania',cursive] -mt-6 md:-mt-10 hover:scale-105 transition-transform duration-1000 delay-75">
+          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none font-metal -mt-6 md:-mt-10 hover:scale-105 transition-transform duration-1000 delay-75">
             ARCHIVE
           </h1>
         </div>

@@ -80,6 +80,7 @@ const CollectionSection = () => {
           {products.map((product, index) => {
             const activeImgIndex = activeImageIndices[product.id];
             const hasMultipleImages = product.images.length > 1;
+            const isWhiteDiego = product.id === 1 && activeImgIndex === 1;
 
             return (
               <div
@@ -92,9 +93,12 @@ const CollectionSection = () => {
                     src={product.images[activeImgIndex]}
                     alt={product.name}
                     loading="lazy"
+                    decoding="async"
                     className={cn(
-                      "w-full h-full object-contain p-2 transition-all duration-1000 ease-in-out",
-                      "group-hover:scale-105 brightness-[1.1] contrast-[1.1] drop-shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+                      "w-full h-full object-contain transition-all duration-700 ease-in-out",
+                      isWhiteDiego ? "scale-[1.3] p-0" : "scale-100 p-2",
+                      "group-hover:scale-105 brightness-[1.1] contrast-[1.1] drop-shadow-[0_20px_50px_rgba(0,0,0,0.4)]",
+                      isWhiteDiego && "group-hover:scale-[1.35]"
                     )}
                   />
                   

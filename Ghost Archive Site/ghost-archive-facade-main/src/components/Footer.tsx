@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-8 mb-24">
           <div className="md:col-span-2">
-            <h3 className="font-serif-display text-4xl font-light tracking-[0.2em] mb-8 [font-family:'Metal_Mania',cursive]">
+            <h3 className="font-metal text-4xl font-light tracking-[0.2em] mb-8">
               GHOST ARCHIVE
             </h3>
             <p className="font-sans-body text-xs leading-relaxed text-muted-foreground max-w-sm tracking-widest uppercase opacity-60">
