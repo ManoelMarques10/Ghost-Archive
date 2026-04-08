@@ -7,7 +7,7 @@ const CTASection = () => {
         <p className="font-sans-body text-[10px] tracking-[0.6em] uppercase text-muted-foreground/60 mb-8">
           Archive Access
         </p>
-        <h2 className="text-5xl md:text-8xl font-serif-display font-light italic text-foreground mb-16 leading-tight">
+        <h2 className="text-5xl md:text-8xl font-serif-display font-light text-foreground mb-16 leading-tight">
           Onde a alma encontra <br /> seu fragmento.
         </h2>
         

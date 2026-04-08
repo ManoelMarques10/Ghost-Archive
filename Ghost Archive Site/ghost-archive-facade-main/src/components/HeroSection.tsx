@@ -29,15 +29,16 @@ const HeroSection = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-noise" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center gap-16 px-6 text-center">
-        <div className="flex flex-col items-center animate-fade-in drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none font-metal hover:scale-105 transition-transform duration-1000">
+        <div className="flex flex-col items-center animate-fade-in drop-shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.2em] leading-none font-cybersigilism hover:scale-[1.02] transition-transform duration-1000 hover:text-glow">
             GHOST
           </h1>
-          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.15em] leading-none font-metal -mt-6 md:-mt-10 hover:scale-105 transition-transform duration-1000 delay-75">
+          <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-light text-foreground tracking-[0.2em] leading-none font-cybersigilism -mt-6 md:-mt-10 hover:scale-[1.02] transition-transform duration-1000 delay-75 hover:text-glow">
             ARCHIVE
           </h1>
         </div>

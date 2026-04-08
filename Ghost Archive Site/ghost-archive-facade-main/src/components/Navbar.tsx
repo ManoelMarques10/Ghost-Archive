@@ -40,7 +40,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <a 
           href="#hero" 
-          className="font-metal text-2xl tracking-[0.1em] font-light hover:opacity-70 transition-opacity"
+          className="font-cybersigilism text-2xl tracking-[0.1em] font-light hover:opacity-70 transition-opacity"
           aria-label="Ghost Archive Home"
         >
           GA

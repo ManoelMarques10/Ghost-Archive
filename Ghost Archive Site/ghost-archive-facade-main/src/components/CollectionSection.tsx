@@ -1,7 +1,3 @@
-import productDiegoBlack from "@/assets/product-diego.png";
-import productDiegoWhite from "@/assets/product-diego-white.jpg";
-import productEyes from "@/assets/product-eyes.png";
-import productClean from "@/assets/product-clean.png";
 import logoClean from "@/assets/logo-clean.png";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -9,30 +5,30 @@ import { useState } from "react";
 const products = [
   { 
     id: 1, 
-    name: "Diego Brando", 
-    price: "R$ 99,99", 
-    tag: "Disponível",
-    description: "Homenagem ao legado de Diego Brando. Uma peça que une a estética agressiva com o conforto do algodão premium. Essencial para o seu arquivo pessoal.",
-    images: [productDiegoBlack, productDiegoWhite],
-    colors: ["#000000", "#FFFFFF"]
+    name: "Em Breve", 
+    price: "---", 
+    tag: "Em Breve",
+    description: "Este item estará disponível em breve no nosso arquivo. Fique atento às atualizações.",
+    images: [logoClean],
+    colors: []
   },
   { 
     id: 2, 
-    name: "Eyes", 
-    price: "R$ 99,99", 
-    tag: "Disponível",
-    description: "Estampa exclusiva 'Eyes' em silk-screen. Algodão Premium de alta gramatura, proporcionando conforto e um visual Archive único.",
-    images: [productEyes],
-    colors: ["#000000"]
+    name: "Em Breve", 
+    price: "---", 
+    tag: "Em Breve",
+    description: "Este item estará disponível em breve no nosso arquivo. Fique atento às atualizações.",
+    images: [logoClean],
+    colors: []
   },
   { 
     id: 3, 
-    name: "Clean", 
-    price: "R$ 99,99", 
-    tag: "Disponível",
-    description: "Design minimalista com o logo Ghost Archive. Essencial para qualquer guarda-roupa, mantendo a qualidade e o caimento oversized.",
-    images: [productClean],
-    colors: ["#000000"]
+    name: "Em Breve", 
+    price: "---", 
+    tag: "Em Breve",
+    description: "Este item estará disponível em breve no nosso arquivo. Fique atento às atualizações.",
+    images: [logoClean],
+    colors: []
   },
 ];
 
@@ -71,7 +67,7 @@ const CollectionSection = () => {
           <p className="font-sans-body text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4">
             Ghost Archive
           </p>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif-display font-light italic text-foreground">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif-display font-light text-foreground">
             First Appearance
           </h2>
         </div>
@@ -80,48 +76,35 @@ const CollectionSection = () => {
           {products.map((product, index) => {
             const activeImgIndex = activeImageIndices[product.id];
             const hasMultipleImages = product.images.length > 1;
-            const isWhiteDiego = product.id === 1 && activeImgIndex === 1;
 
             return (
               <div
                 key={product.id}
-                className="group cursor-pointer animate-fade-up"
+                className="group cursor-pointer animate-fade-up border border-white/0 hover:border-white/5 p-4 transition-all duration-500"
                 style={{ animationDelay: `${index * 150}ms` }}
               >
-                <div className="relative overflow-hidden mb-8 bg-secondary/20 backdrop-blur-sm ring-1 ring-white/5 group-hover:ring-white/10 transition-all duration-500 flex flex-col items-center justify-center gap-6 group/card h-[400px] md:h-[500px]">
-                  <img
-                    src={product.images[activeImgIndex]}
-                    alt={product.name}
-                    loading="lazy"
-                    decoding="async"
-                    className={cn(
-                      "w-full h-full object-contain transition-all duration-700 ease-in-out",
-                      isWhiteDiego ? "scale-[1.3] p-0" : "scale-100 p-2",
-                      "group-hover:scale-105 brightness-[1.1] contrast-[1.1] drop-shadow-[0_20px_50px_rgba(0,0,0,0.4)]",
-                      isWhiteDiego && "group-hover:scale-[1.35]"
-                    )}
-                  />
-                  
-                  {hasMultipleImages && (
-                    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20">
-                      <button 
-                        onClick={(e) => { e.stopPropagation(); prevImage(product.id, product.images.length); }}
-                        className="bg-background/60 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-background/90 transition-colors"
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
-                      </button>
-                      <button 
-                        onClick={(e) => { e.stopPropagation(); nextImage(product.id, product.images.length); }}
-                        className="bg-background/60 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-background/90 transition-colors"
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
-                      </button>
-                    </div>
+                <div className="relative overflow-hidden mb-8 bg-secondary/10 backdrop-blur-sm ring-1 ring-white/5 group-hover:ring-white/10 transition-all duration-500 flex flex-col items-center justify-center gap-6 group/card h-[400px] md:h-[500px]">
+                  <div className="absolute inset-0 bg-noise opacity-0 group-hover:opacity-10 transition-opacity" />
+                  {product.name !== "Em Breve" && (
+                    <img
+                      src={product.images[activeImgIndex]}
+                      alt={product.name}
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        "w-full h-full object-contain transition-all duration-700 ease-in-out",
+                        "scale-100 p-2",
+                        "brightness-[1.1] contrast-[1.1] drop-shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+                      )}
+                    />
                   )}
 
                   {product.name === "Em Breve" && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center pt-32">
-                      <span className="font-serif-display text-2xl md:text-3xl font-light text-foreground/20 group-hover:text-foreground/40 transition-colors duration-700 italic">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none gap-4">
+                      <span className="font-cybersigilism text-6xl md:text-8xl text-foreground/20 group-hover:text-foreground/40 transition-colors duration-700 tracking-[0.2em]">
+                        GA
+                      </span>
+                      <span className="font-cybersigilism text-xl md:text-2xl font-light text-foreground/10 group-hover:text-foreground/20 transition-colors duration-700 tracking-[0.2em]">
                         Em Breve
                       </span>
                     </div>
@@ -162,7 +145,7 @@ const CollectionSection = () => {
 
                 <div className="flex flex-col gap-3">
                   <div className="flex items-baseline justify-between border-b border-white/5 pb-4">
-                    <h3 className="font-serif-display text-2xl md:text-3xl font-light text-foreground group-hover:italic transition-all duration-500">
+                    <h3 className="font-serif-display text-2xl md:text-3xl font-light text-foreground transition-all duration-500">
                       {product.name}
                     </h3>
                     <span className="font-sans-body text-sm text-muted-foreground tracking-wider group-hover:text-foreground transition-colors duration-500">

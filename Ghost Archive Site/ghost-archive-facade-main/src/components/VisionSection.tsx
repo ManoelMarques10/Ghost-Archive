@@ -9,11 +9,11 @@ const VisionSection = () => {
             <p className="font-sans-body text-[10px] tracking-[0.5em] uppercase text-muted-foreground/60 mb-6">
               Manifesto
             </p>
-            <h2 className="text-5xl md:text-7xl font-serif-display font-light italic text-foreground mb-12 leading-tight">
+            <h2 className="text-5xl md:text-7xl font-serif-display font-light text-foreground mb-12 leading-tight">
               A Visão
             </h2>
             <div className="space-y-8 border-l border-white/5 pl-8 md:pl-12">
-              <p className="font-sans-body text-sm md:text-base leading-relaxed text-muted-foreground/80 italic">
+              <p className="font-sans-body text-sm md:text-base leading-relaxed text-muted-foreground/80">
                 "Ghost Archive existe no espaço entre o que foi e o que permanece."
               </p>
               <p className="font-sans-body text-sm md:text-base leading-relaxed text-muted-foreground/80">
@@ -30,7 +30,7 @@ const VisionSection = () => {
 
           <div className="flex items-center justify-center relative">
             <div className="absolute inset-0 bg-foreground/5 blur-[120px] rounded-full animate-pulse" />
-            <h2 className="text-[10rem] md:text-[15rem] font-light text-foreground opacity-[0.03] [font-family:'Metal_Mania',cursive] rotate-[-12deg] select-none hover:opacity-10 transition-opacity duration-1000">
+            <h2 className="text-[10rem] md:text-[15rem] font-light text-foreground opacity-[0.03] font-cybersigilism rotate-[-12deg] select-none hover:opacity-10 transition-opacity duration-1000">
               GA
             </h2>
           </div>
